@@ -125,6 +125,10 @@ export class AnalyticsService {
   }
 
   private async insertEventsBatch(batch: AnalyticsEvent[], attempt = 1): Promise<void> {
+    if (!supabase) {
+      throw new Error('Cannot store analytics events: Supabase is not configured.');
+    }
+
     const startTime = Date.now();
     try {
       const { error } = await supabase
@@ -198,6 +202,10 @@ export class AnalyticsService {
   }
 
   async getAnalytics() {
+    if (!supabase) {
+      throw new Error('Cannot load analytics: Supabase is not configured.');
+    }
+
     try {
       // Verificar caché
       const cached = this.getFromCache('analytics');
@@ -362,6 +370,11 @@ export class AnalyticsService {
   }
 
   async trackEvent(eventName: string, data: Record<string, unknown>) {
+    if (!supabase) {
+      console.warn('Analytics event was not recorded because Supabase is not configured.');
+      return;
+    }
+
     try {
       const event: AnalyticsEvent = {
         event_name: eventName,
