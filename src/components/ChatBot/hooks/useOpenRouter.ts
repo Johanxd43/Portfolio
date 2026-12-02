@@ -47,6 +47,10 @@ export function useOpenRouter() {
         { role: 'user', content: message }
       ];
 
+      if (!supabase) {
+        throw new Error('Supabase is not configured.');
+      }
+
       const { data, error } = await supabase.functions.invoke('chat-completion', {
         body: {
           messages: currentMessages,
