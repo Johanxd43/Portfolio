@@ -55,7 +55,7 @@ const Home = () => {
             </div>
             <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto relative z-20">
               Desarrollador Python backend · IA aplicada, APIs y datos · Odoo/ERP y operaciones industriales. Experiencia en optimización cuántico-industrial en Multiverse Computing. 
-              Creando soluciones innovadoras que combinan hardware y software.
+             
             </p>
           </motion.div>
 
@@ -67,7 +67,7 @@ const Home = () => {
           >
             <motion.a
               whileHover={{ scale: 1.1, color: '#22d3ee', textShadow: '0 0 8px #22d3ee' }}
-              href="https://github.com"
+              href="https://github.com/Johanxd43"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 transition-colors"
@@ -77,7 +77,7 @@ const Home = () => {
             </motion.a>
             <motion.a
               whileHover={{ scale: 1.1, color: '#22d3ee', textShadow: '0 0 8px #22d3ee' }}
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/johan-hern%C3%A1ndez/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 transition-colors"
