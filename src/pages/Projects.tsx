@@ -1,327 +1,131 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Github, ExternalLink, Loader2 } from 'lucide-react';
-import DecryptedText from '../components/DecryptedText';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Github, ExternalLink } from 'lucide-react';
 import TerminalBreadcrumbs from '../components/TerminalBreadcrumbs';
-import CountUp from '../components/CountUp';
-import { useToast } from '../context/ToastContext';
 
-interface Project {
+interface CaseStudy {
   id: string;
   title: string;
-  description: string;
+  context: string;
+  problem: string;
+  decision: string;
+  evidence: string;
   technologies: string[];
-  image: string;
-  githubUrl: string;
-  liveUrl: string;
-  demoAvailable: boolean;
-  status: 'development' | 'live' | 'maintenance';
-  features?: string[];
-  metrics?: {
-    label: string;
-    value: string;
-  }[];
-  integrations?: string[];
-  category: 'ai' | 'quantum' | 'industrial';
+  link?: { label: string; url: string };
 }
 
-const aiProjects: Project[] = [
+const cases: CaseStudy[] = [
   {
-    id: 'smartcad-vision',
-    title: "SmartCAD Vision",
-    description: "Sistema avanzado de interpretación inteligente de planos industriales que utiliza visión artificial y deep learning para automatizar el proceso de análisis y extracción de información técnica.",
-    technologies: ["Python", "TensorFlow", "OpenCV", "AutoCAD API", "FastAPI"],
-    image: "https://images.unsplash.com/photo-1581094288338-2314dddb7ece?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
-    githubUrl: "https://github.com",
-    liveUrl: "https://demo.com",
-    demoAvailable: true,
-    status: 'development',
-    features: [
-      "Reconocimiento automático de cotas y dimensiones",
-      "Extracción de metadatos y especificaciones técnicas",
-      "Validación automática de estándares de diseño",
-      "Exportación a formatos CAD/CAM compatibles"
-    ],
-    metrics: [
-      { label: "Precisión de reconocimiento", value: "98.5%" },
-      { label: "Tiempo promedio de procesamiento", value: "< 5s" },
-      { label: "Formatos soportados", value: "15+" }
-    ],
-    integrations: [
-      "AutoCAD", "SolidWorks", "PathOptimizer Pro", "IntelliBot Industry"
-    ],
-    category: 'ai'
+    id: 'multiverse',
+    title: 'Multiverse Computing — optimización aplicada a mecanizado',
+    context: 'Sep. 2022–jul. 2023 · Python y optimización',
+    problem: 'Trasladar optimización matemática a un problema industrial de mecanizado, donde una solución teórica no basta si no encaja en el proceso real.',
+    decision: 'Modelar con enfoque QUBO y construir la capa Python con SciPy, NumPy y D-Wave Ocean SDK, manteniendo el foco en el problema operativo.',
+    evidence: 'Experiencia verificada en trayectoria laboral. Sin métricas públicas inventadas: el valor defendible es la intersección software + industria + optimización.',
+    technologies: ['Python', 'SciPy', 'NumPy', 'QUBO', 'D-Wave Ocean SDK'],
   },
   {
-    id: 'pathoptimizer-pro',
-    title: "PathOptimizer Pro",
-    description: "Sistema híbrido de optimización de trayectorias que combina algoritmos clásicos con computación cuántica para encontrar las rutas más eficientes en procesos industriales.",
-    technologies: ["Python", "D-Wave Ocean", "Three.js", "WebGL", "WebSocket"],
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
-    githubUrl: "https://github.com",
-    liveUrl: "https://demo.com",
-    demoAvailable: true,
-    status: 'development',
-    features: [
-      "Motor de optimización híbrido cuántico-clásico",
-      "Visualización 3D en tiempo real",
-      "Simulación de escenarios múltiples",
-      "API REST para integración industrial"
-    ],
-    metrics: [
-      { label: "Mejora en eficiencia", value: "35%" },
-      { label: "Reducción de tiempo de ciclo", value: "40%" },
-      { label: "Ahorro energético", value: "25%" }
-    ],
-    integrations: [
-      "SmartCAD Vision", "IntelliBot Industry", "Sistemas CNC"
-    ],
-    category: 'quantum'
+    id: 'landoo-odoo',
+    title: 'Landoo — Odoo funcional para logística y fabricación',
+    context: 'Ene.–nov. 2024 · Consultor funcional logístico Odoo',
+    problem: 'Procesos de fabricación, logística y CRM que necesitan encajar en Odoo sin romper la operativa diaria de los usuarios.',
+    decision: 'Análisis GAP antes de parametrizar, formación de usuarios y automatizaciones Python/PostgreSQL solo donde el estándar no llegaba.',
+    evidence: 'Rol funcional en partner Odoo: MRP, logística, CRM, GAP y automatizaciones. No presentado como backend principal.',
+    technologies: ['Odoo', 'MRP', 'Logística', 'CRM', 'Python', 'PostgreSQL'],
   },
   {
-    id: 'intellibot-industry',
-    title: "IntelliBot Industry",
-    description: "Asistente virtual especializado en manufactura que proporciona soporte técnico en tiempo real y facilita la interacción con los sistemas de automatización.",
-    technologies: ["TypeScript", "OpenAI API", "React", "Node.js", "MongoDB"],
-    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
-    githubUrl: "https://github.com",
-    liveUrl: "https://demo.com",
-    demoAvailable: true,
-    status: 'development',
-    features: [
-      "Procesamiento de lenguaje natural especializado",
-      "Integración con base de conocimientos técnicos",
-      "Análisis en tiempo real de datos de producción",
-      "Interfaz conversacional adaptativa"
-    ],
-    metrics: [
-      { label: "Precisión en respuestas", value: "94%" },
-      { label: "Tiempo de respuesta", value: "< 1s" },
-      { label: "Base de conocimiento", value: "100K+" }
-    ],
-    integrations: [
-      "SmartCAD Vision", "PathOptimizer Pro", "ERPs industriales"
-    ],
-    category: 'ai'
-  }
+    id: 'adakar-wms',
+    title: 'Adakar — integraciones WMS y operadores logísticos',
+    context: 'Ago. 2025–ene. 2026 · Integración de sistemas y bases de datos',
+    problem: 'Datos de almacén que deben fluir entre WMS, operadores logísticos y terminales RDT sin perder trazabilidad.',
+    decision: 'SQL sobre RedPrairie WMS e integraciones REST con contratos claros y errores trazables.',
+    evidence: 'Experiencia verificada en integración WMS/REST. Detalles de cliente y cifras no públicos, por eso no se publican.',
+    technologies: ['RedPrairie WMS', 'SQL', 'REST', 'RDT', 'Integraciones'],
+  },
+  {
+    id: 'transcriber',
+    title: 'transcriber-v2t — transcripción y resumen en Python',
+    context: 'Proyecto público · Python',
+    problem: 'Convertir audio en texto útil exige más que transcribir: separar hablantes y resumir para poder reutilizar la información.',
+    decision: 'Estructura modular con transcripción, diarización y resumen, más tests para no depender de una demo frágil.',
+    evidence: 'Código público inspeccionable en GitHub, con carpeta de tests.',
+    technologies: ['Python', 'Transcripción', 'Diarización', 'Tests'],
+    link: { label: 'Ver código', url: 'https://github.com/Johanxd43/transcriber-v2t' },
+  },
+  {
+    id: 'portfolio',
+    title: 'Este portfolio — prueba pública y mantenible',
+    context: 'Proyecto público · React/TypeScript',
+    problem: 'Un portfolio con métricas inventadas o enlaces falsos destruye credibilidad en segundos.',
+    decision: 'Case studies problema → decisión → evidencia, fechas verificadas, enlaces reales y despliegue en GitHub Pages.',
+    evidence: 'Repositorio público y web desplegada; cada afirmación se puede contrastar.',
+    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'GitHub Pages'],
+    link: { label: 'Ver código', url: 'https://github.com/Johanxd43/Portfolio' },
+  },
 ];
 
-const Projects = () => {
-  const { info, error } = useToast();
-  const [loading, setLoading] = useState(false);
-  const [filter, setFilter] = useState<'all' | 'quantum' | 'ai' | 'industrial'>('all');
-  const [projects] = useState<Project[]>(aiProjects);
+const Projects = () => (
+  <div className="min-h-screen bg-[#0a0a0f] text-white">
+    <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <TerminalBreadcrumbs />
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-14">
+        <p className="text-sm uppercase tracking-[0.3em] text-teal-300 mb-4">Case studies</p>
+        <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mb-5">
+          Problema. Decisión. Evidencia.
+        </h1>
+        <p className="text-xl text-gray-400 max-w-3xl">
+          Python backend, IA aplicada y Odoo/ERP/WMS con trayectoria verificable. Sin métricas inventadas ni demos falsas.
+        </p>
+      </motion.div>
 
-  const filteredProjects = projects.filter(p => filter === 'all' || p.category === filter);
-
-  const launchDemo = async (projectId: string) => {
-    try {
-      setLoading(true);
-      // Simulación de carga de demo
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      info(`Iniciando entorno de demostración para ${projectId}...`);
-    } catch (err) {
-      console.error('Error launching demo:', err);
-      error("Error al iniciar la demo. Inténtalo de nuevo.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white">
-       {/* Tech Grid Background */}
-       <div
-        className="fixed inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage: `linear-gradient(#4f46e5 1px, transparent 1px), linear-gradient(90deg, #4f46e5 1px, transparent 1px)`,
-          backgroundSize: '40px 40px'
-        }}
-      />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <TerminalBreadcrumbs />
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
-        >
-          <div className="flex justify-center mb-4">
-            <h1 className="sr-only">Ecosistema de IA Industrial</h1>
-            <DecryptedText
-              text="Ecosistema de IA Industrial"
-              className="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-blue-500"
-            />
-          </div>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            Suite integrada de soluciones de vanguardia para la automatización e inteligencia artificial en entornos industriales
-          </p>
-        </motion.div>
-
-        {/* Filters */}
-        <div className="flex justify-center mb-12 space-x-4">
-          {(['all', 'quantum', 'ai', 'industrial'] as const).map((category) => (
-            <motion.button
-              key={category}
-              onClick={() => setFilter(category)}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className={`px-6 py-2 rounded-full border transition-all duration-300 uppercase text-xs font-bold tracking-wider ${
-                filter === category
-                  ? 'bg-purple-500/20 border-purple-500 text-purple-300 shadow-[0_0_15px_rgba(168,85,247,0.3)]'
-                  : 'bg-transparent border-gray-700 text-gray-500 hover:border-gray-500 hover:text-gray-300'
-              }`}
-            >
-              {category === 'all' ? 'Todos' : category}
-            </motion.button>
-          ))}
-        </div>
-
-        {loading ? (
-          <div className="flex justify-center items-center h-64">
-            <Loader2 className="h-8 w-8 animate-spin text-purple-600" />
-          </div>
-        ) : (
-          <motion.div
-            layout
-            className="grid grid-cols-1 gap-12"
+      <div className="space-y-8">
+        {cases.map((item, index) => (
+          <motion.article
+            key={item.id}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.04 }}
+            className="border border-gray-800 bg-gray-900/40 rounded-2xl p-6 md:p-8"
           >
-            <AnimatePresence>
-              {filteredProjects.map((project) => (
-                <motion.div
-                  layout
-                  key={project.id}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.3 }}
-                  className="group bg-gray-900/40 border border-gray-800/50 backdrop-blur-md rounded-2xl shadow-xl overflow-hidden hover:border-purple-500/30 transition-all duration-300 hover:shadow-[0_0_20px_rgba(139,92,246,0.1)]"
-                >
-                  <div className="md:flex">
-                    <div className="md:w-1/3 relative overflow-hidden">
-                      <motion.img
-                        src={project.image}
-                        alt={project.title}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110 opacity-80 group-hover:opacity-100"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] to-transparent" />
-                    </div>
-                    <div className="p-8 md:w-2/3">
-                      <div className="flex justify-between items-start mb-4">
-                        <h2 className="text-3xl font-bold text-gray-100 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-400 group-hover:to-cyan-400 transition-all">
-                          {project.title}
-                        </h2>
-                        <span className={`px-3 py-1 text-sm rounded-full font-medium ${
-                          project.status === 'live' ? 'bg-green-900/30 text-green-400 border border-green-800' :
-                          project.status === 'development' ? 'bg-yellow-900/30 text-yellow-400 border border-yellow-800' :
-                          'bg-blue-900/30 text-blue-400 border border-blue-800'
-                        }`}>
-                          {project.status}
-                        </span>
-                      </div>
-
-                      <p className="text-gray-400 mb-6 leading-relaxed">{project.description}</p>
-
-                      <div className="mb-6">
-                        <h3 className="text-lg font-semibold text-gray-200 mb-3 flex items-center">
-                          <span className="w-1 h-6 bg-purple-500 mr-2 rounded-full"></span>
-                          Características Principales
-                        </h3>
-                        <div className="grid md:grid-cols-2 gap-3">
-                          {project.features?.map((feature, index) => (
-                            <motion.div
-                              key={index}
-                              whileHover={{ x: 5 }}
-                              className="flex items-center space-x-2 text-gray-400"
-                            >
-                              <div className="w-1.5 h-1.5 rounded-full bg-cyan-500" />
-                              <span className="text-sm">{feature}</span>
-                            </motion.div>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-3 gap-4 mb-6">
-                        {project.metrics?.map((metric, index) => (
-                          <motion.div
-                            key={index}
-                            whileHover={{ scale: 1.05, backgroundColor: 'rgba(139, 92, 246, 0.1)' }}
-                            className="bg-gray-800/30 border border-gray-700/50 p-4 rounded-xl text-center transition-colors"
-                          >
-                            <div className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
-                              <CountUp value={metric.value} />
-                            </div>
-                            <div className="text-xs text-gray-500 uppercase tracking-wider mt-1">{metric.label}</div>
-                          </motion.div>
-                        ))}
-                      </div>
-
-                      <div className="mb-6">
-                        <h3 className="text-lg font-semibold text-gray-200 mb-3">Tecnologías</h3>
-                        <div className="flex flex-wrap gap-2">
-                          {project.technologies.map((tech, index) => (
-                            <motion.span
-                              key={index}
-                              whileHover={{ scale: 1.05 }}
-                              className="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm font-medium border border-gray-700 hover:border-purple-500/50 transition-colors"
-                            >
-                              {tech}
-                            </motion.span>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="mb-6">
-                        <h3 className="text-lg font-semibold text-gray-200 mb-3">Integraciones</h3>
-                        <div className="flex flex-wrap gap-2">
-                          {project.integrations?.map((integration, index) => (
-                            <motion.span
-                              key={index}
-                              whileHover={{ scale: 1.05 }}
-                              className="px-3 py-1 bg-gray-800/50 text-gray-400 rounded-full text-xs font-medium border border-gray-700/50"
-                            >
-                              {integration}
-                            </motion.span>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="flex space-x-4">
-                        <motion.a
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 border border-gray-600 transition-all duration-300"
-                        >
-                          <Github className="h-5 w-5 mr-2" />
-                          <span>Ver Código</span>
-                        </motion.a>
-                        {project.demoAvailable && (
-                          <motion.button
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            onClick={() => launchDemo(project.id)}
-                            className="flex items-center px-4 py-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-lg hover:from-purple-500 hover:to-blue-500 shadow-lg shadow-purple-900/20 transition-all duration-300"
-                            disabled={loading}
-                          >
-                            <ExternalLink className="h-5 w-5 mr-2" />
-                            <span>Demo Live</span>
-                          </motion.button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
+            <p className="text-sm text-teal-300 font-mono mb-2">{item.context}</p>
+            <h2 className="text-2xl md:text-3xl font-bold mb-6">{item.title}</h2>
+            <dl className="grid md:grid-cols-3 gap-6 text-gray-300 leading-relaxed">
+              <div>
+                <dt className="text-white font-semibold mb-2">Problema</dt>
+                <dd>{item.problem}</dd>
+              </div>
+              <div>
+                <dt className="text-white font-semibold mb-2">Decisión</dt>
+                <dd>{item.decision}</dd>
+              </div>
+              <div>
+                <dt className="text-white font-semibold mb-2">Evidencia</dt>
+                <dd>{item.evidence}</dd>
+              </div>
+            </dl>
+            <div className="flex flex-wrap items-center gap-2 mt-7">
+              {item.technologies.map((tech) => (
+                <span key={tech} className="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-sm border border-gray-700">
+                  {tech}
+                </span>
               ))}
-            </AnimatePresence>
-          </motion.div>
-        )}
+              {item.link && (
+                <a
+                  href={item.link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ml-auto inline-flex items-center gap-2 px-4 py-2 bg-white text-black rounded-lg font-semibold hover:bg-teal-200 transition-colors"
+                >
+                  <Github className="h-5 w-5" /> {item.link.label} <ExternalLink className="h-4 w-4" />
+                </a>
+              )}
+            </div>
+          </motion.article>
+        ))}
       </div>
     </div>
-  );
-};
+  </div>
+);
 
 export default Projects;
