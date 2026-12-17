@@ -39,7 +39,7 @@ const getIntentBasedResponse = async (
   switch (classification.intent) {
     case 'experience':
       return {
-        message: `${getContextualGreeting(context)}Mi experiencia incluye:\n\n• Consultor Logístico en Landoo (2024-Presente)\n• Desarrollador de Software en Multiverse Computing (2022-2023)\n• Experiencia en optimización cuántica y sistemas CNC\n\n¿Te gustaría saber más sobre algún rol específico?`,
+        message: `${getContextualGreeting(context)}Mi experiencia incluye:\n\n• Herraincol, empresa familiar (2026) · Adakar (2025-2026) · Consultor funcional logístico Odoo en Landoo (ene.-nov. 2024)\n• Python y optimización en Multiverse Computing (sep. 2022-jul. 2023)\n• Optimización QUBO aplicada a mecanizado, APIs, IA, Odoo/ERP y WMS\n\n¿Te gustaría saber más sobre algún rol específico?`,
         suggestions: [
           { text: "Rol actual", action: "current_role" },
           { text: "Computación Cuántica", action: "quantum_computing" },
@@ -69,7 +69,7 @@ const getIntentBasedResponse = async (
 
     case 'contact':
       return {
-        message: `${getContextualGreeting(context)}Puedes contactarme a través de:\n\n• Email: johan-willi@hotmail.com\n• Ubicación: Donostia – San Sebastian\n• Teléfono: (+34) 629903206\n\n¿Qué método prefieres?`,
+        message: `${getContextualGreeting(context)}Puedes contactarme a través de:\n\n• Email: johan-willi@hotmail.com\n• Ubicación: Tarazona, Zaragoza\n• Teléfono: (+34) 613 220 967\n\n¿Qué método prefieres?`,
         suggestions: [
           { text: "Email", action: "email_contact" },
           { text: "Teléfono", action: "phone_contact" }

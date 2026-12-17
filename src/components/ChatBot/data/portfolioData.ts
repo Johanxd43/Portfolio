@@ -1,24 +1,24 @@
 export const portfolioData = {
   profile: {
     name: "Johan Sebastián Hernández Arias",
-    title: "Ingeniero en Mecatrónica & Desarrollador Cuántico",
-    location: "Donostia – San Sebastian, España",
+    title: "Desarrollador Python backend · IA aplicada · Odoo/ERP",
+    location: "Tarazona, Zaragoza, España",
     email: "johan-willi@hotmail.com",
-    phone: "(+34) 629903206",
-    summary: "Ingeniero en Mecatrónica especializado en Computación Cuántica, Desarrollo de Software y Automatización Industrial. Experto en crear soluciones innovadoras que combinan hardware y software, con enfoque en optimización industrial y sistemas inteligentes."
+    phone: "(+34) 613 220 967",
+    summary: "Desarrollador Python backend · IA aplicada, APIs y datos · Odoo/ERP y operaciones industriales. Experiencia en optimización cuántico-industrial en Multiverse Computing."
   },
   experience: [
     {
       role: "Consultor Logístico Funcional",
       company: "Landoo",
-      period: "Enero 2024 - Diciembre 2024",
+      period: "Enero 2024 - Noviembre 2024",
       description: "Gestión de procesos logísticos en proyectos internacionales. Implementación de soluciones Odoo. Optimización de cadenas de suministro."
     },
     {
       role: "Desarrollador de Software",
       company: "Multiverse Computing",
-      period: "Septiembre 2022 - Diciembre 2023",
-      description: "Desarrollo de soluciones cuánticas (Python, D-Wave). Colaboración con fabricantes de CNC. Optimización de algoritmos industriales."
+      period: "Septiembre 2022 - Julio 2023",
+      description: "Desarrollo de soluciones cuánticas (Python, D-Wave). Optimización QUBO aplicada a mecanizado. Optimización de algoritmos industriales."
     },
     {
       role: "Operador de Almacén",

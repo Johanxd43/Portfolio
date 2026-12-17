@@ -71,7 +71,7 @@ export function useNLP() {
           ]
         },
         {
-          text: "Actualmente trabajo como Consultor Logístico en Landoo, donde aplico mis conocimientos en optimización y desarrollo. ¿Qué te gustaría saber sobre mi rol actual?",
+          text: "Mi trayectoria reciente incluye Herraincol (empresa familiar, 2026), Adakar, Laserken y Landoo (ene.-nov. 2024). ¿Qué etapa quieres conocer?",
           confidence: 0.9,
           context: 'current',
           suggestions: [

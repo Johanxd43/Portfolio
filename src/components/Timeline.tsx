@@ -6,7 +6,7 @@ const timelineData = [
     year: '2024',
     title: 'Consultor Logístico Funcional',
     company: 'Landoo',
-    period: 'Enero - Diciembre 2024',
+    period: 'Enero - Noviembre 2024',
     description: 'Gestión de procesos logísticos y optimización de flujos de trabajo en proyectos internacionales. Implementación de soluciones tecnológicas (Odoo) para mejorar la eficiencia empresarial.',
     status: 'completed'
   },
@@ -14,8 +14,8 @@ const timelineData = [
     year: '2022-2023',
     title: 'Desarrollador de Software',
     company: 'Multiverse Computing',
-    period: 'Septiembre 2022 - Diciembre 2023',
-    description: 'Desarrollo de soluciones cuánticas para la industria utilizando Python y bibliotecas especializadas. Colaboración directa con fabricantes de maquinaria CNC para optimización de procesos.',
+    period: 'Septiembre 2022 - Julio 2023',
+    description: 'Desarrollo de soluciones cuánticas para la industria utilizando Python y bibliotecas especializadas. Optimización QUBO con SciPy, NumPy y D-Wave Ocean SDK aplicada a mecanizado.',
     status: 'completed'
   },
   {
