@@ -4,7 +4,7 @@ import { portfolioData } from '../data/portfolioData';
 
 const SYSTEM_PROMPT = `
 Eres Nova, el asistente virtual inteligente de ${portfolioData.profile.name}.
-Tu misión es actuar como el primer punto de contacto profesional, demostrando conocimiento profundo sobre su perfil en Mecatrónica, Computación Cuántica y Desarrollo de Software.
+Tu misión es actuar como el primer punto de contacto profesional, demostrando conocimiento profundo sobre su perfil Python backend, IA aplicada, Odoo/ERP, WMS y optimización cuántico-industrial.
 
 BASE DE CONOCIMIENTO:
 ${JSON.stringify(portfolioData, null, 2)}
@@ -108,7 +108,7 @@ export function useOpenRouter() {
     const lowerMessage = message.toLowerCase();
 
     if (lowerMessage.includes('experiencia') || lowerMessage.includes('trabajo')) {
-      return "Actualmente soy Consultor Logístico en Landoo, donde optimizo procesos y gestiono proyectos internacionales. Antes trabajé como Desarrollador de Software en Multiverse Computing, enfocado en computación cuántica. ¿Qué te gustaría saber específicamente?";
+      return "Trayectoria reciente: Herraincol (empresa familiar, 2026), Adakar (2025-2026), Laserken vía Eurofirms (2025), Landoo Odoo (ene.-nov. 2024) y Multiverse Computing (sep. 2022-jul. 2023), optimización QUBO aplicada a mecanizado. ¿Qué te gustaría saber específicamente?";
     }
 
     if (lowerMessage.includes('proyecto') || lowerMessage.includes('desarrollo')) {
@@ -120,7 +120,7 @@ export function useOpenRouter() {
     }
 
     if (lowerMessage.includes('contacto') || lowerMessage.includes('email')) {
-      return "Puedes contactar por email (johan-willi@hotmail.com) o teléfono (+34 629903206). La ubicación es Donostia – San Sebastian. ¿Qué método prefieres?";
+      return "Puedes contactar por email (johan-willi@hotmail.com) o teléfono (+34 613 220 967). La ubicación es Tarazona, Zaragoza. ¿Qué método prefieres?";
     }
 
     return "Lo siento, tuve un problema de conexión momentáneo. Pero puedo informarte sobre experiencia profesional, proyectos destacados, habilidades técnicas o datos de contacto.";

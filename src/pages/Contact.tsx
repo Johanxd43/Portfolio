@@ -80,8 +80,8 @@ const Contact = () => {
                   <Phone className="h-6 w-6 text-cyan-400 mr-3 group-hover:scale-110 transition-transform" />
                   <div>
                     <p className="text-gray-200 font-medium">Teléfono</p>
-                    <a href="tel:+34629903206" className="text-gray-400 hover:text-cyan-300 transition-colors">
-                      (+34) 629903206
+                    <a href="tel:+34613220967" className="text-gray-400 hover:text-cyan-300 transition-colors">
+                      (+34) 613 220 967
                     </a>
                   </div>
                 </div>
@@ -90,7 +90,7 @@ const Contact = () => {
                   <MapPin className="h-6 w-6 text-cyan-400 mr-3 group-hover:scale-110 transition-transform" />
                   <div>
                     <p className="text-gray-200 font-medium">Ubicación</p>
-                    <p className="text-gray-400">Donostia – San Sebastian, España</p>
+                    <p className="text-gray-400">Tarazona, Zaragoza, España</p>
                   </div>
                 </div>
               </div>

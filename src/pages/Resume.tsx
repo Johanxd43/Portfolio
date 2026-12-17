@@ -49,11 +49,11 @@ const Resume = () => {
           </div>
           <div className="flex items-center">
             <Phone className="h-5 w-5 text-cyan-400 mr-2" />
-            <span className="text-gray-300">(+34) 629903206</span>
+            <span className="text-gray-300">(+34) 613 220 967</span>
           </div>
           <div className="flex items-center">
             <MapPin className="h-5 w-5 text-cyan-400 mr-2" />
-            <span className="text-gray-300">Donostia – San Sebastian</span>
+            <span className="text-gray-300">Tarazona, Zaragoza</span>
           </div>
         </div>
       </section>
@@ -67,7 +67,7 @@ const Resume = () => {
           <div className="relative">
             <span className="absolute -left-[29px] top-2 w-3 h-3 rounded-full bg-purple-500 ring-4 ring-gray-900" />
             <h3 className="text-xl font-semibold text-cyan-300">Consultor Logístico Funcional</h3>
-            <p className="text-gray-400 mb-2">Landoo • Enero 2024 - Diciembre 2024</p>
+            <p className="text-gray-400 mb-2">Landoo • Enero 2024 - Noviembre 2024</p>
             <ul className="mt-2 space-y-2 text-gray-300">
               <li>• Gestión de procesos logísticos en proyectos internacionales</li>
               <li>• Implementación de soluciones Odoo para optimización empresarial</li>
@@ -78,11 +78,11 @@ const Resume = () => {
           <div className="relative">
             <span className="absolute -left-[29px] top-2 w-3 h-3 rounded-full bg-purple-500/50 ring-4 ring-gray-900" />
             <h3 className="text-xl font-semibold text-cyan-300">Desarrollador de Software</h3>
-            <p className="text-gray-400 mb-2">Multiverse Computing • Septiembre 2022 - Diciembre 2023</p>
+            <p className="text-gray-400 mb-2">Multiverse Computing • Septiembre 2022 - Julio 2023</p>
             <ul className="mt-2 space-y-2 text-gray-300">
               <li>• Desarrollo de soluciones cuánticas para la industria utilizando Python</li>
               <li>• Programación con bibliotecas especializadas en computación cuántica</li>
-              <li>• Colaboración directa con fabricantes de maquinaria CNC</li>
+              <li>• Optimización matemática/QUBO aplicada a mecanizado</li>
               <li>• Optimización de algoritmos para procesos industriales</li>
             </ul>
           </div>
@@ -118,9 +118,9 @@ const Resume = () => {
         <div className="border-l-2 border-gray-800 pl-6 space-y-8">
           <div className="relative">
              <span className="absolute -left-[29px] top-2 w-3 h-3 rounded-full bg-purple-500 ring-4 ring-gray-900" />
-            <h3 className="text-xl font-semibold text-cyan-300">Ingeniería en Mecatrónica</h3>
-            <p className="text-gray-400">Universidad de Zaragoza • 2017 - Presente</p>
-            <p className="text-gray-400">Especialización en Automatización y Control Industrial</p>
+            <h3 className="text-xl font-semibold text-cyan-300">Estudios de ingeniería mecatrónica (sin titulación finalizada)</h3>
+            <p className="text-gray-400">Universidad de Zaragoza / EUPLA • estudios sin titulación finalizada</p>
+            <p className="text-gray-400">Formación en automatización, electrónica, programación y control industrial</p>
             <p className="text-sm text-gray-500 mt-1">Enfoque en sistemas integrados de hardware y software para aplicaciones industriales</p>
           </div>
         </div>

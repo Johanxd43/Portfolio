@@ -34,7 +34,7 @@ export const intentPatterns: Record<string, IntentPattern> = {
     ],
     responses: [
       {
-        text: "Actualmente trabajo como Consultor Logístico en Landoo, donde aplico mis conocimientos en optimización y desarrollo de soluciones empresariales. Mi rol incluye:\n\n• Gestión de proyectos logísticos internacionales\n• Implementación de soluciones Odoo\n• Optimización de procesos empresariales\n\n¿Te gustaría saber más sobre algún aspecto específico?",
+        text: "Mi trayectoria reciente incluye Herraincol (empresa familiar, 2026), Adakar (2025-2026), Laserken vía Eurofirms (2025) y Landoo como consultor funcional logístico Odoo (ene.-nov. 2024). En Landoo mi rol incluyó:\n\n• Gestión de proyectos logísticos internacionales\n• Implementación de soluciones Odoo\n• Optimización de procesos empresariales\n\n¿Te gustaría saber más sobre algún aspecto específico?",
         context: ['actual', 'landoo', 'consultor'],
         metadata: {
           intent: 'experience',
@@ -76,7 +76,7 @@ export const intentPatterns: Record<string, IntentPattern> = {
     ],
     responses: [
       {
-        text: "Soy Ingeniero en Mecatrónica por la Universidad de Zaragoza, con especialización en Automatización y Control Industrial. Mi formación combina:\n\n• Ingeniería Mecánica\n• Electrónica\n• Programación\n• Control Industrial\n\n¿Qué área te gustaría conocer más a fondo?",
+        text: "Tengo estudios universitarios de ingeniería mecatrónica, sin titulación finalizada. Mi formación combina:\n\n• Ingeniería Mecánica\n• Electrónica\n• Programación\n• Control Industrial\n\n¿Qué área te gustaría conocer más a fondo?",
         metadata: {
           intent: 'education',
           confidence: 0.9,

@@ -54,7 +54,7 @@ const Home = () => {
               />
             </div>
             <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto relative z-20">
-              Ingeniero en Mecatrónica especializado en Computación Cuántica, Desarrollo de Software y Automatización Industrial. 
+              Desarrollador Python backend · IA aplicada, APIs y datos · Odoo/ERP y operaciones industriales. Experiencia en optimización cuántico-industrial en Multiverse Computing. 
               Creando soluciones innovadoras que combinan hardware y software.
             </p>
           </motion.div>
