@@ -1,8 +1,13 @@
 # Johan Hernández — Portfolio
 
+I build Python backend systems.
+I connect ERP, WMS, and industrial operations.
+I work from Tarazona, Spain.
+I can relocate in Europe.
+
 **Python backend · IA aplicada · Odoo/ERP/WMS.** Case studies problema → decisión → evidencia, sin métricas inventadas.
 
-Web: https://johanxd43.github.io/Portfolio/ · LinkedIn: https://www.linkedin.com/in/johan-hern%C3%A1ndez/
+LinkedIn: https://www.linkedin.com/in/johan-hern%C3%A1ndez/
 
 ## Qué demuestra
 - Multiverse Computing (sep. 2022–jul. 2023): Python, QUBO, SciPy/NumPy y D-Wave Ocean SDK aplicados a mecanizado.
