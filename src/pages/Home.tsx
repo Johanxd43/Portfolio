@@ -53,10 +53,11 @@ const Home = () => {
                 className="text-3xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-blue-500"
               />
             </div>
-            <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto relative z-20">
-              Desarrollador Python backend · IA aplicada, APIs y datos · Odoo/ERP y operaciones industriales. Experiencia en optimización cuántico-industrial en Multiverse Computing. 
-             
-            </p>
+            <div className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto relative z-20">
+              <p>I build Python backend systems for real operations.</p>
+              <p>I connect ERP, WMS, data, and industrial processes.</p>
+              <p>I work from Tarazona, Spain. I can relocate in Europe.</p>
+            </div>
           </motion.div>
 
           <motion.div
